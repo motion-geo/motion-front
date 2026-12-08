@@ -1,0 +1,63 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-front
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      APP_DIR: /opt/motion/front
+      RELEASE: ${{ github.sha }}
+      NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install & build
+        run: |
+          npm ci
+          npm run build
+          cp -r public .next/standalone/public
+          mkdir -p .next/standalone/.next
+          cp -r .next/static .next/standalone/.next/static
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+      - name: Upload release
+        run: |
+          ssh root@${{ secrets.DEPLOY_HOST }} "mkdir -p $APP_DIR/releases/$RELEASE"
+          rsync -rlptz --delete .next/standalone/ root@${{ secrets.DEPLOY_HOST }}:$APP_DIR/releases/$RELEASE/
+
+      - name: Activate release
+        run: |
+          ssh root@${{ secrets.DEPLOY_HOST }} "APP_DIR=$APP_DIR RELEASE=$RELEASE bash -s" <<'SH'
+          set -euo pipefail
+          ln -sfn "$APP_DIR/releases/$RELEASE" "$APP_DIR/current.new"
+          mv -T "$APP_DIR/current.new" "$APP_DIR/current"
+          pm2 startOrReload /opt/motion/shared/ecosystem.config.js --only motion-front --update-env
+          pm2 save
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:3000/; then echo "healthy"; break; fi
+            sleep 2
+            [ "$i" = 30 ] && { pm2 logs motion-front --lines 50 --nostream; exit 1; }
+          done
+          ls -1dt "$APP_DIR"/releases/*/ | tail -n +4 | xargs -r rm -rf
+          SH
