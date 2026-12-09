@@ -6,6 +6,14 @@ import { Mark } from "./logo";
 import type { LightboxWork } from "./video-lightbox";
 import { workFaces } from "./work-styles";
 
+function youtubeThumbnail(embedUrl: string | null | undefined) {
+  if (!embedUrl) return null;
+  const match = embedUrl.match(
+    /(?:embed\/|shorts\/|v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/,
+  );
+  return match ? `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg` : null;
+}
+
 export function WorkCard({
   item,
   serviceName,
@@ -23,7 +31,8 @@ export function WorkCard({
 }) {
   const face = workFaces[item.id] ?? { bg: "#141414", fg: "#FFFFFF" };
   const hasYoutube = Boolean(item.youtubeEmbedUrl);
-  const hasCover = Boolean(item.coverUrl);
+  const coverSrc = item.coverUrl || youtubeThumbnail(item.youtubeEmbedUrl);
+  const hasCover = Boolean(coverSrc);
 
   function handleOpen() {
     if (!onOpen) return;
@@ -45,7 +54,7 @@ export function WorkCard({
       {hasCover ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={item.coverUrl!}
+          src={coverSrc!}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />
