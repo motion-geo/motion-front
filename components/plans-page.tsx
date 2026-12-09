@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useAuth } from "./auth";
 import { useLocale, usePageTitle } from "./locale";
 import { PlanCard } from "./plan-card";
 import { Reveal } from "./reveal";
@@ -9,8 +12,16 @@ import { usePlans } from "./use-plans";
 
 export function PlansPage() {
   const { t } = useLocale();
+  const { user } = useAuth();
+  const router = useRouter();
   const { items: plans } = usePlans();
   usePageTitle(`${t.nav.plans} · Motion`);
+
+  useEffect(() => {
+    if (!user) router.replace("/login?next=/plans");
+  }, [user, router]);
+
+  if (!user) return null;
 
   return (
     <div className="bg-page text-page-fg">

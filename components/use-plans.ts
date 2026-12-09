@@ -9,23 +9,28 @@ import { useLocale } from "./locale";
 export function usePlans() {
   const { locale, t } = useLocale();
   const { token } = useAuth();
-  const [items, setItems] = useState<Plan[]>(() =>
-    normalizePlans(t.plans.items),
-  );
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState<{
+    key: string;
+    items: Plan[];
+  } | null>(null);
+  const key = `${locale}:${token ?? ""}`;
 
   useEffect(() => {
+    if (!token) return;
     let cancelled = false;
-    setLoading(true);
     loadPlans(locale, token).then((rows) => {
       if (cancelled) return;
-      setItems(rows.length ? rows : normalizePlans(t.plans.items));
-      setLoading(false);
+      setLoaded({
+        key: `${locale}:${token}`,
+        items: rows.length ? rows : normalizePlans(t.plans.items),
+      });
     });
     return () => {
       cancelled = true;
     };
   }, [locale, token, t.plans.items]);
 
-  return { items, loading };
+  if (!token) return { items: [] as Plan[], loading: false };
+  if (!loaded || loaded.key !== key) return { items: [] as Plan[], loading: true };
+  return { items: loaded.items, loading: false };
 }

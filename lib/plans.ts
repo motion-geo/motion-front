@@ -1,9 +1,5 @@
 import type { Locale, Plan, PlanPricingTier } from "@/content/types";
-import {
-  apiFetchPlans,
-  apiFetchPlansForMe,
-  type ApiPlan,
-} from "./api";
+import { apiFetchPlansForMe, type ApiPlan } from "./api";
 import { periodLabel } from "./plan-periods";
 
 function mapPricing(item: ApiPlan, locale: Locale): PlanPricingTier[] {
@@ -55,10 +51,9 @@ export async function loadPlans(
   locale: Locale,
   token?: string | null,
 ): Promise<Plan[]> {
+  if (!token) return [];
   try {
-    const rows = token
-      ? await apiFetchPlansForMe(token)
-      : await apiFetchPlans();
+    const rows = await apiFetchPlansForMe(token);
     return rows
       .slice()
       .sort((a, b) => a.sortOrder - b.sortOrder)

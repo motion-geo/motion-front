@@ -10,13 +10,13 @@ import { BrandLogo } from "./brand-logo";
 import { useLocale } from "./locale";
 import { ThemeSwitcher } from "./theme";
 
-const links = [
-  { href: "/", key: "home" },
-  { href: "/services", key: "services" },
-  { href: "/works", key: "works" },
-  { href: "/partners", key: "partners" },
-  { href: "/plans", key: "plans" },
-  { href: "/contact", key: "contact" },
+const allLinks = [
+  { href: "/", key: "home", auth: false },
+  { href: "/services", key: "services", auth: false },
+  { href: "/works", key: "works", auth: false },
+  { href: "/partners", key: "partners", auth: false },
+  { href: "/plans", key: "plans", auth: true },
+  { href: "/contact", key: "contact", auth: false },
 ] as const;
 
 export function Header() {
@@ -24,6 +24,7 @@ export function Header() {
   const router = useRouter();
   const { t, locale, setLocale } = useLocale();
   const { user, logout } = useAuth();
+  const links = allLinks.filter((link) => !link.auth || user);
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [menuRoute, setMenuRoute] = useState({ pathname, locale });

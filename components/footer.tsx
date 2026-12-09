@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useAuth } from "./auth";
 import { BrandLogo } from "./brand-logo";
 import { useLocale } from "./locale";
 import { useSettings } from "./use-settings";
 
-const links = [
-  { href: "/services", key: "services" },
-  { href: "/works", key: "works" },
-  { href: "/partners", key: "partners" },
-  { href: "/plans", key: "plans" },
-  { href: "/terms", key: "terms" },
-  { href: "/contact", key: "contact" },
+const allLinks = [
+  { href: "/services", key: "services", auth: false },
+  { href: "/works", key: "works", auth: false },
+  { href: "/partners", key: "partners", auth: false },
+  { href: "/plans", key: "plans", auth: true },
+  { href: "/terms", key: "terms", auth: false },
+  { href: "/contact", key: "contact", auth: false },
 ] as const;
 
 const socialIcons: Record<string, ReactNode> = {
@@ -33,6 +34,8 @@ const socialIcons: Record<string, ReactNode> = {
 export function Footer() {
   const { t } = useLocale();
   const { settings } = useSettings();
+  const { user } = useAuth();
+  const links = allLinks.filter((link) => !link.auth || user);
 
   return (
     <footer className="border-t border-line bg-page text-page-fg">

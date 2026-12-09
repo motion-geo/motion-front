@@ -96,12 +96,6 @@ export type ApiPlan = {
   sortOrder: number;
 };
 
-export async function apiFetchPlans(): Promise<ApiPlan[]> {
-  const res = await fetch(`${API_URL}/plans`, { cache: "no-store" });
-  if (!res.ok) await parseError(res);
-  return res.json() as Promise<ApiPlan[]>;
-}
-
 export async function apiFetchPlansForMe(token: string): Promise<ApiPlan[]> {
   const res = await fetch(`${API_URL}/plans/for-me`, {
     cache: "no-store",
