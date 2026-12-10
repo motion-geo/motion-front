@@ -1,11 +1,23 @@
 import type { Dictionary, Locale } from "@/content/types";
 import { apiFetchTexts, type ApiSiteText } from "./api";
+import { toPlainText } from "./rich-text";
+
+export type MergedDictionaries = {
+  /** Plain strings — safe anywhere (attributes, titles, templates). */
+  t: Dictionary;
+  /** Same shape, values may contain admin formatting HTML. */
+  rt: Dictionary;
+};
 
 function deepCloneDictionary(base: Dictionary): Dictionary {
   return JSON.parse(JSON.stringify(base)) as Dictionary;
 }
 
-function setLeafByPath(target: Record<string, unknown>, path: string, value: string) {
+function setLeafByPath(
+  target: Record<string, unknown>,
+  path: string,
+  value: string,
+) {
   const parts = path.split(".").filter(Boolean);
   if (parts.length === 0) return;
 
@@ -29,23 +41,29 @@ export function mergeTextsIntoDictionary(
   base: Dictionary,
   rows: ApiSiteText[],
   locale: Locale,
-): Dictionary {
-  const merged = deepCloneDictionary(base);
+): MergedDictionaries {
+  const t = deepCloneDictionary(base);
+  const rt = deepCloneDictionary(base);
   for (const row of rows) {
     const value = locale === "ka" ? row.valueKa : row.valueEn;
-    setLeafByPath(merged as unknown as Record<string, unknown>, row.key, value);
+    setLeafByPath(rt as unknown as Record<string, unknown>, row.key, value);
+    setLeafByPath(
+      t as unknown as Record<string, unknown>,
+      row.key,
+      toPlainText(value),
+    );
   }
-  return merged;
+  return { t, rt };
 }
 
 export async function loadMergedDictionary(
   base: Dictionary,
   locale: Locale,
-): Promise<Dictionary> {
+): Promise<MergedDictionaries> {
   try {
     const rows = await apiFetchTexts();
     return mergeTextsIntoDictionary(base, rows, locale);
   } catch {
-    return base;
+    return { t: base, rt: base };
   }
 }

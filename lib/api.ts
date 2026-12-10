@@ -315,6 +315,8 @@ export type ApiSettings = {
   logoPath: string | null;
   faviconPath: string | null;
   ogImagePath: string | null;
+  /** Older API versions don't send it. */
+  whoImagePath?: string | null;
   termsTitleKa: string;
   termsTitleEn: string;
   termsLeadKa: string;

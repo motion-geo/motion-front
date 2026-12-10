@@ -14,9 +14,10 @@ import { VideoLightbox, type LightboxWork } from "./video-lightbox";
 import { useServices } from "./use-services";
 import { WorkCard } from "./work-card";
 import { partnerFaces } from "./work-styles";
+import { RichText } from "./rich-text";
 
 export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
-  const { locale, t } = useLocale();
+  const { locale, t, rt } = useLocale();
   const { items: services } = useServices();
   const fallback = t.partners.items.find((item) => item.id === partnerId);
   const [partner, setPartner] = useState<Partner | null>(fallback ?? null);
@@ -80,13 +81,15 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
     return (
       <div className="bg-page text-page-fg">
         <div className="shell py-20 md:py-28">
-          <p className="text-2xl font-bold">{t.partners.notFound}</p>
+          <p className="text-2xl font-bold">
+            <RichText html={rt.partners.notFound} />
+          </p>
           <Link
             href="/partners"
             className="mt-8 inline-flex items-center gap-2 text-sm text-accent"
           >
             <ArrowLeft className="h-4 w-4" />
-            {t.partners.back}
+            <RichText html={rt.partners.back} />
           </Link>
         </div>
       </div>
@@ -106,7 +109,7 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
           className="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-accent"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t.partners.back}
+          <RichText html={rt.partners.back} />
         </Link>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
@@ -137,7 +140,9 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
           <Reveal delay={0.06}>
             <div className="flex h-full flex-col justify-between rounded-[1.8rem] border border-line bg-soft p-6 sm:p-8">
               <div>
-                <SectionLabel>{t.partners.aboutLabel}</SectionLabel>
+                <SectionLabel>
+                  <RichText html={rt.partners.aboutLabel} />
+                </SectionLabel>
                 <p className="mt-5 text-base leading-relaxed text-fg-muted sm:text-lg">
                   {partner.about}
                 </p>
@@ -145,7 +150,7 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
               <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">
-                    {t.partners.sinceLabel}
+                    <RichText html={rt.partners.sinceLabel} />
                   </p>
                   <p className="mt-1 text-2xl font-bold">{partner.since}</p>
                 </div>
@@ -153,7 +158,7 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
                   href="/contact"
                   className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg"
                 >
-                  {t.cta.contact}
+                  <RichText html={rt.cta.contact} />
                 </Link>
               </div>
             </div>
@@ -161,7 +166,9 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
         </div>
 
         <section className="mt-12 md:mt-16">
-          <SectionLabel>{t.partners.focusLabel}</SectionLabel>
+          <SectionLabel>
+            <RichText html={rt.partners.focusLabel} />
+          </SectionLabel>
           <div className="mt-5 flex flex-wrap gap-2">
             {focusLabels.map((item) => (
               <span
@@ -176,12 +183,14 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
 
         <section className="mt-12 pb-8 md:mt-16 md:pb-12">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <SectionLabel tone="brand">{t.partners.worksLabel}</SectionLabel>
+            <SectionLabel tone="brand">
+              <RichText html={rt.partners.worksLabel} />
+            </SectionLabel>
             <Link
               href="/works"
               className="text-sm text-fg-muted transition-colors hover:text-accent"
             >
-              {t.cta.works} →
+              <RichText html={rt.cta.works} /> →
             </Link>
           </div>
           {works.length > 0 ? (
@@ -199,7 +208,9 @@ export function PartnerDetailPage({ partnerId }: { partnerId: string }) {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-fg-muted">{t.profile.noWorks}</p>
+            <p className="text-sm text-fg-muted">
+              <RichText html={rt.profile.noWorks} />
+            </p>
           )}
         </section>
       </div>

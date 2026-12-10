@@ -18,6 +18,7 @@ export type SiteSettingsView = {
   logoUrl: string | null;
   faviconUrl: string | null;
   ogImageUrl: string | null;
+  whoImageUrl: string | null;
   termsTitle: string;
   termsLead: string;
   termsSections: TermSection[];
@@ -53,6 +54,7 @@ export function mapApiSettings(
     logoUrl: mediaUrl(item.logoPath),
     faviconUrl: mediaUrl(item.faviconPath),
     ogImageUrl: mediaUrl(item.ogImagePath),
+    whoImageUrl: mediaUrl(item.whoImagePath),
     termsTitle: locale === "ka" ? item.termsTitleKa : item.termsTitleEn,
     termsLead: locale === "ka" ? item.termsLeadKa : item.termsLeadEn,
     termsSections: (item.termsSections ?? []).map((section) => ({
@@ -80,6 +82,7 @@ export function fallbackSettings(
     logoUrl: null,
     faviconUrl: null,
     ogImageUrl: null,
+    whoImageUrl: null,
     termsTitle: terms.title,
     termsLead: terms.lead,
     termsSections: terms.sections,

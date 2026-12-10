@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { WorkItem } from "@/content/types";
 import {
   apiCancelMyPlan,
@@ -19,9 +19,10 @@ import { VideoLightbox, type LightboxWork } from "./video-lightbox";
 import { usePlans } from "./use-plans";
 import { useServices } from "./use-services";
 import { WorkCard } from "./work-card";
+import { RichText } from "./rich-text";
 
 export function ProfilePage() {
-  const { locale, t } = useLocale();
+  const { locale, t, rt } = useLocale();
   const { user, token, updateUser } = useAuth();
   const { items: services } = useServices();
   const { items: plans } = usePlans();
@@ -61,9 +62,7 @@ export function ProfilePage() {
           if (!cancelled) setActivations([]);
         });
     } else {
-      setWorks(
-        t.works.items.filter((item) => user.workIds.includes(item.id)),
-      );
+      setWorks(t.works.items.filter((item) => user.workIds.includes(item.id)));
     }
 
     return () => {
@@ -89,9 +88,7 @@ export function ProfilePage() {
       setActivations(rows);
       setCancelMessage(t.profile.cancelPlanDone);
     } catch (err) {
-      setCancelMessage(
-        err instanceof Error ? err.message : t.auth.formError,
-      );
+      setCancelMessage(err instanceof Error ? err.message : t.auth.formError);
     } finally {
       setCancelling(false);
     }
@@ -100,7 +97,9 @@ export function ProfilePage() {
   if (!user) {
     return (
       <div className="bg-page text-page-fg">
-        <div className="shell py-20 text-fg-muted">{t.profile.redirecting}</div>
+        <div className="shell py-20 text-fg-muted">
+          <RichText html={rt.profile.redirecting} />
+        </div>
       </div>
     );
   }
@@ -109,12 +108,14 @@ export function ProfilePage() {
     <div className="bg-page text-page-fg">
       <div className="shell py-14 md:py-20">
         <header className="max-w-3xl">
-          <SectionLabel>{t.profile.label}</SectionLabel>
+          <SectionLabel>
+            <RichText html={rt.profile.label} />
+          </SectionLabel>
           <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.6rem)] font-bold leading-[0.95]">
-            {t.profile.title}
+            <RichText html={rt.profile.title} />
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-fg-muted">
-            {t.profile.lead}
+            <RichText html={rt.profile.lead} />
           </p>
         </header>
 
@@ -122,12 +123,15 @@ export function ProfilePage() {
           <Reveal>
             <section className="rounded-[1.7rem] border border-line bg-soft p-6 sm:p-8">
               <h2 className="text-xl font-bold sm:text-2xl">
-                {t.profile.personal}
+                <RichText html={rt.profile.personal} />
               </h2>
               <dl className="mt-8 space-y-5">
-                <InfoRow label={t.auth.nameOrCompany} value={user.nameOrCompany} />
-                <InfoRow label={t.auth.email} value={user.email} />
-                <InfoRow label={t.auth.phone} value={user.phone} />
+                <InfoRow
+                  label={<RichText html={rt.auth.nameOrCompany} />}
+                  value={user.nameOrCompany}
+                />
+                <InfoRow label={<RichText html={rt.auth.email} />} value={user.email} />
+                <InfoRow label={<RichText html={rt.auth.phone} />} value={user.phone} />
               </dl>
             </section>
           </Reveal>
@@ -135,7 +139,7 @@ export function ProfilePage() {
           <Reveal delay={0.05}>
             <section className="flex h-full flex-col rounded-[1.7rem] border border-line bg-soft p-6 sm:p-8">
               <h2 className="text-xl font-bold sm:text-2xl">
-                {t.profile.plan}
+                <RichText html={rt.profile.plan} />
               </h2>
               {plan ? (
                 <>
@@ -159,7 +163,7 @@ export function ProfilePage() {
                 </>
               ) : (
                 <p className="mt-6 text-sm text-fg-muted">
-                  {t.profile.noPlan}
+                  <RichText html={rt.profile.noPlan} />
                 </p>
               )}
               {cancelMessage ? (
@@ -170,7 +174,7 @@ export function ProfilePage() {
                   href="/plans"
                   className="text-sm font-medium text-accent transition-colors hover:text-page-fg"
                 >
-                  {t.profile.viewPlans}
+                  <RichText html={rt.profile.viewPlans} />
                 </Link>
                 {user.planId ? (
                   <button
@@ -190,9 +194,11 @@ export function ProfilePage() {
         </div>
 
         <section className="mt-12 md:mt-16">
-          <SectionLabel tone="brand">{t.profile.payments}</SectionLabel>
+          <SectionLabel tone="brand">
+            <RichText html={rt.profile.payments} />
+          </SectionLabel>
           <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight">
-            {t.profile.paymentsTitle}
+            <RichText html={rt.profile.paymentsTitle} />
           </h2>
           {activations.length > 0 ? (
             <div className="mt-8 grid gap-3">
@@ -214,13 +220,13 @@ export function ProfilePage() {
                   <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
                     <div>
                       <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">
-                        {t.profile.paymentAmount}
+                        <RichText html={rt.profile.paymentAmount} />
                       </dt>
                       <dd className="mt-1 font-medium">{row.priceLabel}</dd>
                     </div>
                     <div>
                       <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">
-                        {t.profile.paymentPeriod}
+                        <RichText html={rt.profile.paymentPeriod} />
                       </dt>
                       <dd className="mt-1 font-medium">
                         {periodChipLabel(
@@ -232,7 +238,7 @@ export function ProfilePage() {
                     </div>
                     <div>
                       <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">
-                        {t.profile.paymentActiveUntil}
+                        <RichText html={rt.profile.paymentActiveUntil} />
                       </dt>
                       <dd className="mt-1 font-medium">
                         {new Date(row.endsAt).toLocaleDateString(
@@ -245,23 +251,27 @@ export function ProfilePage() {
               ))}
             </div>
           ) : (
-            <p className="mt-8 text-fg-muted">{t.profile.paymentsEmpty}</p>
+            <p className="mt-8 text-fg-muted">
+              <RichText html={rt.profile.paymentsEmpty} />
+            </p>
           )}
         </section>
 
         <section className="mt-12 md:mt-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <SectionLabel tone="brand">{t.profile.works}</SectionLabel>
+              <SectionLabel tone="brand">
+                <RichText html={rt.profile.works} />
+              </SectionLabel>
               <h2 className="mt-3 text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight">
-                {t.profile.worksTitle}
+                <RichText html={rt.profile.worksTitle} />
               </h2>
             </div>
             <Link
               href="/works"
               className="text-sm font-medium text-accent transition-colors hover:text-page-fg"
             >
-              {t.profile.allWorks}
+              <RichText html={rt.profile.allWorks} />
             </Link>
           </div>
 
@@ -280,7 +290,9 @@ export function ProfilePage() {
               ))}
             </div>
           ) : (
-            <p className="mt-8 text-fg-muted">{t.profile.noWorks}</p>
+            <p className="mt-8 text-fg-muted">
+              <RichText html={rt.profile.noWorks} />
+            </p>
           )}
         </section>
       </div>
@@ -294,7 +306,7 @@ export function ProfilePage() {
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function InfoRow({ label, value }: { label: ReactNode; value: string }) {
   return (
     <div className="border-t border-line pt-4 first:border-t-0 first:pt-0">
       <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">

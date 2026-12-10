@@ -17,9 +17,10 @@ import { useServices } from "./use-services";
 import { VideoLightbox, type LightboxWork } from "./video-lightbox";
 import { WorkCard } from "./work-card";
 import { partnerFaces } from "./work-styles";
+import { RichText } from "./rich-text";
 
 export function HomePage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { items: services } = useServices();
   const { items: partners } = usePartners();
   const { items: works } = useWorks();
@@ -35,27 +36,27 @@ export function HomePage() {
           <Reveal>
             <SectionLabel>Motion</SectionLabel>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.35rem,6.2vw,5.5rem)] font-bold leading-[0.94] tracking-tight">
-              {t.hero.title}
+              <RichText html={rt.hero.title} />
             </h1>
             <div className="mt-6 h-0.5 w-24 bg-page-fg" />
             <p className="mt-6 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">
-              {t.hero.lead}
+              <RichText html={rt.hero.lead} />
             </p>
             <p className="mt-6 font-display text-sm tracking-[0.22em] text-brand">
-              {t.hero.tagline}
+              <RichText html={rt.hero.tagline} />
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/services"
                 className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-fg"
               >
-                {t.cta.services}
+                <RichText html={rt.cta.services} />
               </Link>
               <Link
                 href="/contact"
                 className="rounded-full border border-line px-6 py-3 text-sm font-medium"
               >
-                {t.cta.contact}
+                <RichText html={rt.cta.contact} />
               </Link>
             </div>
           </Reveal>
@@ -78,13 +79,24 @@ export function HomePage() {
       <section className="bg-panel text-panel-fg">
         <div className="shell grid items-center gap-10 py-20 md:py-28 lg:grid-cols-[1.4fr_0.6fr]">
           <Reveal>
-            <SectionLabel tone="brand">{t.who.label}</SectionLabel>
+            <SectionLabel tone="brand">
+              <RichText html={rt.who.label} />
+            </SectionLabel>
             <p className="mt-6 text-[clamp(1.45rem,2.6vw,2.35rem)] font-medium leading-snug">
-              {t.who.body}
+              <RichText html={rt.who.body} />
             </p>
           </Reveal>
           <Reveal delay={0.08} className="lg:justify-self-end">
-            <Mark className="h-28 w-32 text-brand sm:h-36 sm:w-40" />
+            {settings.whoImageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={settings.whoImageUrl}
+                alt=""
+                className="h-auto max-h-72 w-auto max-w-full rounded-[1.5rem] object-contain sm:max-h-96 lg:max-w-md"
+              />
+            ) : (
+              <Mark className="h-28 w-32 text-brand sm:h-36 sm:w-40" />
+            )}
           </Reveal>
         </div>
       </section>
@@ -96,22 +108,26 @@ export function HomePage() {
               <article className="flex h-full flex-col rounded-[1.8rem] bg-card p-6 text-card-fg sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <h2 className="text-2xl font-bold text-brand sm:text-3xl">
-                    {t.mission.label}
+                    <RichText html={rt.mission.label} />
                   </h2>
                   <TargetIcon />
                 </div>
-                <p className="mt-6 text-lg leading-relaxed">{t.mission.body}</p>
+                <p className="mt-6 text-lg leading-relaxed">
+                  <RichText html={rt.mission.body} />
+                </p>
               </article>
             </Reveal>
             <Reveal delay={0.08}>
               <article className="flex h-full flex-col rounded-[1.8rem] bg-card p-6 text-card-fg sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <h2 className="text-2xl font-bold text-brand sm:text-3xl">
-                    {t.vision.label}
+                    <RichText html={rt.vision.label} />
                   </h2>
                   <BulbIcon />
                 </div>
-                <p className="mt-6 text-lg leading-relaxed">{t.vision.body}</p>
+                <p className="mt-6 text-lg leading-relaxed">
+                  <RichText html={rt.vision.body} />
+                </p>
               </article>
             </Reveal>
           </div>
@@ -121,24 +137,26 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-page pb-20 text-page-fg md:pb-28">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-accent/10 blur-3xl"
+          className="bg-accent/10 pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full blur-3xl"
         />
         <div className="shell relative">
           <Reveal className="mb-10 flex flex-col gap-5 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <SectionLabel>{t.services.label}</SectionLabel>
+              <SectionLabel>
+                <RichText html={rt.services.label} />
+              </SectionLabel>
               <h2 className="mt-4 max-w-2xl text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98]">
-                {t.services.title}
+                <RichText html={rt.services.title} />
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted">
-                {t.services.lead}
+                <RichText html={rt.services.lead} />
               </p>
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg sm:text-sm"
+              className="border-accent/50 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg sm:text-sm"
             >
-              {t.cta.services}
+              <RichText html={rt.cta.services} />
               <span aria-hidden>→</span>
             </Link>
           </Reveal>
@@ -150,16 +168,18 @@ export function HomePage() {
         <div className="shell py-20 md:py-28">
           <Reveal className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <SectionLabel tone="brand">{t.works.label}</SectionLabel>
+              <SectionLabel tone="brand">
+                <RichText html={rt.works.label} />
+              </SectionLabel>
               <h2 className="mt-4 max-w-xl text-[clamp(2rem,4vw,3.4rem)] font-bold leading-[0.98]">
-                {t.works.title}
+                <RichText html={rt.works.title} />
               </h2>
             </div>
             <Link
               href="/works"
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand/50 px-4 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-accent-fg sm:text-sm"
+              className="border-brand/50 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-accent-fg sm:text-sm"
             >
-              {t.cta.works}
+              <RichText html={rt.cta.works} />
               <span aria-hidden>→</span>
             </Link>
           </Reveal>
@@ -183,12 +203,14 @@ export function HomePage() {
       <section className="bg-band text-band-fg">
         <div className="shell grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2">
           <Reveal>
-            <SectionLabel tone="band">{t.reel.label}</SectionLabel>
+            <SectionLabel tone="band">
+              <RichText html={rt.reel.label} />
+            </SectionLabel>
             <h2 className="mt-4 text-[clamp(2rem,4vw,3.6rem)] font-bold leading-[0.98]">
-              {t.reel.title}
+              <RichText html={rt.reel.title} />
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed opacity-85">
-              {t.reel.body}
+              <RichText html={rt.reel.body} />
             </p>
           </Reveal>
           <Reveal delay={0.08}>
@@ -205,20 +227,24 @@ export function HomePage() {
       <section className="bg-page text-page-fg">
         <div className="shell py-16 md:py-24">
           <Reveal className="mb-8 flex items-end justify-between gap-4">
-            <SectionLabel>{t.partners.label}</SectionLabel>
+            <SectionLabel>
+              <RichText html={rt.partners.label} />
+            </SectionLabel>
             <Link
               href="/partners"
-              className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg sm:text-sm"
+              className="border-accent/50 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg sm:text-sm"
             >
-              {t.cta.partners}
+              <RichText html={rt.cta.partners} />
               <span aria-hidden>→</span>
             </Link>
           </Reveal>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {partners.slice(0, 4).map((partner) => {
               const face = {
-                bg: partner.colorBg ?? partnerFaces[partner.id]?.bg ?? "#141414",
-                fg: partner.colorFg ?? partnerFaces[partner.id]?.fg ?? "#FFFFFF",
+                bg:
+                  partner.colorBg ?? partnerFaces[partner.id]?.bg ?? "#141414",
+                fg:
+                  partner.colorFg ?? partnerFaces[partner.id]?.fg ?? "#FFFFFF",
               };
               return (
                 <Link
@@ -246,14 +272,16 @@ export function HomePage() {
         <div className="shell py-20 md:py-28">
           <Reveal>
             <h2 className="max-w-3xl text-[clamp(2.1rem,5vw,4.4rem)] font-bold leading-[0.96]">
-              {t.ctaBand.title}
+              <RichText html={rt.ctaBand.title} />
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-fg-muted">{t.ctaBand.body}</p>
+            <p className="mt-5 max-w-xl text-lg text-fg-muted">
+              <RichText html={rt.ctaBand.body} />
+            </p>
             <Link
               href="/contact"
               className="mt-8 inline-flex rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-fg"
             >
-              {t.cta.contact}
+              <RichText html={rt.cta.contact} />
             </Link>
           </Reveal>
         </div>

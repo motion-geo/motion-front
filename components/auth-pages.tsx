@@ -2,12 +2,19 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import {
+  FormEvent,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { apiActivatePlan } from "@/lib/api";
 import { useAuth } from "./auth";
 import { BrandLogo } from "./brand-logo";
 import { Mark } from "./logo";
 import { useLocale, usePageTitle } from "./locale";
+import { RichText } from "./rich-text";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^\d{7,15}$/;
@@ -36,7 +43,7 @@ function readPlanResume(params: URLSearchParams) {
 }
 
 export function LoginPage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { user, token, login, updateUser } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -95,9 +102,7 @@ export function LoginPage() {
       await login({ email, password });
       // redirect handled by effect with token + query params
     } catch (error) {
-      setFormError(
-        error instanceof Error ? error.message : t.auth.formError,
-      );
+      setFormError(error instanceof Error ? error.message : t.auth.formError);
     } finally {
       setLoading(false);
     }
@@ -105,22 +110,22 @@ export function LoginPage() {
 
   return (
     <AuthShell
-      label={t.auth.loginLabel}
-      title={t.auth.loginTitle}
-      lead={t.auth.loginLead}
+      label={<RichText html={rt.auth.loginLabel} />}
+      title={<RichText html={rt.auth.loginTitle} />}
+      lead={<RichText html={rt.auth.loginLead} />}
       switchHref="/register"
-      switchLabel={t.auth.toRegister}
+      switchLabel={<RichText html={rt.auth.toRegister} />}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         <Field
-          label={t.auth.email}
+          label={<RichText html={rt.auth.email} />}
           name="email"
           type="email"
           autoComplete="email"
           error={errors.email}
         />
         <Field
-          label={t.auth.password}
+          label={<RichText html={rt.auth.password} />}
           name="password"
           type="password"
           autoComplete="current-password"
@@ -136,10 +141,10 @@ export function LoginPage() {
           disabled={loading}
           className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-fg transition-transform hover:scale-[1.015] disabled:opacity-60"
         >
-          {t.auth.loginSubmit}
+          <RichText html={rt.auth.loginSubmit} />
         </button>
         <p className="text-center text-xs leading-relaxed text-fg-muted">
-          {t.auth.note}
+          <RichText html={rt.auth.note} />
         </p>
       </form>
     </AuthShell>
@@ -147,7 +152,7 @@ export function LoginPage() {
 }
 
 export function RegisterPage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { user, register } = useAuth();
   const router = useRouter();
   usePageTitle(`${t.nav.register} · Motion`);
@@ -190,9 +195,7 @@ export function RegisterPage() {
       await register({ email, phone, nameOrCompany, password });
       router.push("/profile");
     } catch (error) {
-      setFormError(
-        error instanceof Error ? error.message : t.auth.formError,
-      );
+      setFormError(error instanceof Error ? error.message : t.auth.formError);
     } finally {
       setLoading(false);
     }
@@ -200,29 +203,29 @@ export function RegisterPage() {
 
   return (
     <AuthShell
-      label={t.auth.registerLabel}
-      title={t.auth.registerTitle}
-      lead={t.auth.registerLead}
+      label={<RichText html={rt.auth.registerLabel} />}
+      title={<RichText html={rt.auth.registerTitle} />}
+      lead={<RichText html={rt.auth.registerLead} />}
       switchHref="/login"
-      switchLabel={t.auth.toLogin}
+      switchLabel={<RichText html={rt.auth.toLogin} />}
     >
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <Field
-          label={t.auth.nameOrCompany}
+          label={<RichText html={rt.auth.nameOrCompany} />}
           name="nameOrCompany"
           autoComplete="organization"
           error={errors.nameOrCompany}
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
-            label={t.auth.email}
+            label={<RichText html={rt.auth.email} />}
             name="email"
             type="email"
             autoComplete="email"
             error={errors.email}
           />
           <Field
-            label={t.auth.phone}
+            label={<RichText html={rt.auth.phone} />}
             name="phone"
             type="tel"
             inputMode="numeric"
@@ -233,14 +236,14 @@ export function RegisterPage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field
-            label={t.auth.password}
+            label={<RichText html={rt.auth.password} />}
             name="password"
             type="password"
             autoComplete="new-password"
             error={errors.password}
           />
           <Field
-            label={t.auth.confirmPassword}
+            label={<RichText html={rt.auth.confirmPassword} />}
             name="confirmPassword"
             type="password"
             autoComplete="new-password"
@@ -257,10 +260,10 @@ export function RegisterPage() {
           disabled={loading}
           className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-fg transition-transform hover:scale-[1.015] disabled:opacity-60"
         >
-          {t.auth.registerSubmit}
+          <RichText html={rt.auth.registerSubmit} />
         </button>
         <p className="text-center text-xs leading-relaxed text-fg-muted">
-          {t.auth.note}
+          <RichText html={rt.auth.note} />
         </p>
       </form>
     </AuthShell>
@@ -275,11 +278,11 @@ function AuthShell({
   switchLabel,
   children,
 }: {
-  label: string;
-  title: string;
-  lead: string;
+  label: ReactNode;
+  title: ReactNode;
+  lead: ReactNode;
   switchHref: string;
-  switchLabel: string;
+  switchLabel: ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -310,7 +313,7 @@ function AuthShell({
             </p>
           </div>
 
-          <div className="rounded-[1.75rem] border border-line bg-soft/60 p-6 backdrop-blur-sm sm:p-8 md:p-10">
+          <div className="bg-soft/60 rounded-[1.75rem] border border-line p-6 backdrop-blur-sm sm:p-8 md:p-10">
             {children}
           </div>
 
@@ -337,7 +340,7 @@ function Field({
   inputMode,
   digitsOnly = false,
 }: {
-  label: string;
+  label: ReactNode;
   name: string;
   type?: string;
   error?: string;

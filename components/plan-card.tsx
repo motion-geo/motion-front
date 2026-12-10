@@ -1,14 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import type { Plan } from "@/content/types";
 import { apiActivatePlan } from "@/lib/api";
 import { periodChipLabel } from "@/lib/plan-periods";
 import { useAuth } from "./auth";
 import { useLocale } from "./locale";
-export function PlanCard({ plan, chooseLabel }: { plan: Plan; chooseLabel: string }) {
+export function PlanCard({ plan, chooseLabel }: { plan: Plan; chooseLabel: ReactNode }) {
   const { locale, t } = useLocale();
   const { user, token, updateUser } = useAuth();
   const router = useRouter();

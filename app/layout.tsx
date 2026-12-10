@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Alatsi, Noto_Sans_Georgian } from "next/font/google";
+import {
+  Alatsi,
+  Noto_Sans_Georgian,
+  Noto_Serif_Georgian,
+} from "next/font/google";
 import { AuthProvider } from "@/components/auth";
 import { BrandHead } from "@/components/brand-head";
 import { Footer } from "@/components/footer";
@@ -14,6 +18,14 @@ const noto = Noto_Sans_Georgian({
   subsets: ["georgian", "latin"],
   weight: ["400", "500", "700"],
   variable: "--font-noto",
+});
+
+/** Only used when an admin picks it in the text editor. */
+const notoSerif = Noto_Serif_Georgian({
+  subsets: ["georgian", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-noto-serif",
+  preload: false,
 });
 
 const alatsi = Alatsi({
@@ -66,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ka"
       data-theme="noir"
       data-scroll-behavior="smooth"
-      className={`${noto.variable} ${alatsi.variable} h-full antialiased`}
+      className={`${noto.variable} ${notoSerif.variable} ${alatsi.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

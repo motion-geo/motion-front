@@ -9,6 +9,7 @@ import { useAuth } from "./auth";
 import { BrandLogo } from "./brand-logo";
 import { useLocale } from "./locale";
 import { ThemeSwitcher } from "./theme";
+import { RichText } from "./rich-text";
 
 const allLinks = [
   { href: "/", key: "home", auth: false },
@@ -22,7 +23,7 @@ const allLinks = [
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { t, locale, setLocale } = useLocale();
+  const { t, rt, locale, setLocale } = useLocale();
   const { user, logout } = useAuth();
   const links = allLinks.filter((link) => !link.auth || user);
   const reduce = useReducedMotion();
@@ -61,11 +62,14 @@ export function Header() {
       <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-header backdrop-blur-md">
         <div className="shell flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-3">
           <Link href="/" aria-label="Motion" className="min-w-0 shrink">
-            <BrandLogo className="h-9 w-auto max-w-[7.5rem] text-brand sm:h-12 sm:max-w-none" title="" />
+            <BrandLogo
+              className="h-9 w-auto max-w-[7.5rem] text-brand sm:h-12 sm:max-w-none"
+              title=""
+            />
           </Link>
 
           <nav
-            className="hidden items-center gap-4 text-sm 2xl:gap-6 2xl:text-base xl:flex"
+            className="hidden items-center gap-4 text-sm xl:flex 2xl:gap-6 2xl:text-base"
             aria-label={t.menu.label}
           >
             {links.map((link) => {
@@ -79,7 +83,7 @@ export function Header() {
                   href={link.href}
                   className={`whitespace-nowrap transition-colors hover:text-accent ${active ? "text-accent" : "text-page-fg"}`}
                 >
-                  {t.nav[link.key]}
+                  <RichText html={rt.nav[link.key]} />
                 </Link>
               );
             })}
@@ -109,13 +113,13 @@ export function Header() {
                 >
                   <UserRound className="h-4 w-4" strokeWidth={2} />
                   <span className="hidden max-w-[8rem] truncate xl:inline">
-                    {t.nav.profile}
+                    <RichText html={rt.nav.profile} />
                   </span>
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-line text-page-fg transition-colors hover:border-accent hover:text-accent xl:inline-flex sm:h-10 sm:w-10"
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-line text-page-fg transition-colors hover:border-accent hover:text-accent sm:h-10 sm:w-10 xl:inline-flex"
                   aria-label={t.nav.logout}
                 >
                   <LogOut className="h-4 w-4" strokeWidth={2} />
@@ -127,13 +131,13 @@ export function Header() {
                   href="/login"
                   className="whitespace-nowrap text-sm text-page-fg transition-colors hover:text-accent"
                 >
-                  {t.nav.login}
+                  <RichText html={rt.nav.login} />
                 </Link>
                 <Link
                   href="/register"
                   className="inline-flex rounded-full bg-accent px-3 py-2 text-sm font-medium text-accent-fg"
                 >
-                  {t.nav.register}
+                  <RichText html={rt.nav.register} />
                 </Link>
               </div>
             )}
@@ -169,19 +173,19 @@ export function Header() {
                 className="rounded-full border border-line px-4 py-2 text-sm"
                 onClick={() => setOpen(false)}
               >
-                {t.menu.close}
+                <RichText html={rt.menu.close} />
               </button>
             </div>
             <div className="shell flex items-center justify-between gap-3 border-b border-line py-3 sm:hidden">
               <div className="flex items-center gap-3">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
-                  {t.theme.label}
+                  <RichText html={rt.theme.label} />
                 </p>
                 <ThemeSwitcher />
               </div>
               <div className="flex items-center gap-3">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
-                  {t.menu.language}
+                  <RichText html={rt.menu.language} />
                 </p>
                 <div className="flex rounded-full border border-line p-0.5 text-xs font-bold tracking-[0.12em]">
                   {(["ka", "en"] as const).map((code) => (
@@ -218,7 +222,7 @@ export function Header() {
                     onClick={() => setOpen(false)}
                   >
                     <span className="text-[2rem] font-bold leading-none sm:text-5xl">
-                      {t.nav[link.key]}
+                      <RichText html={rt.nav[link.key]} />
                     </span>
                   </Link>
                 </motion.div>
@@ -230,7 +234,7 @@ export function Header() {
                     onClick={() => setOpen(false)}
                     className="inline-flex items-center justify-center rounded-full border border-line px-5 py-3 text-sm font-medium"
                   >
-                    {t.nav.profile}
+                    <RichText html={rt.nav.profile} />
                   </Link>
                   <button
                     type="button"
@@ -238,7 +242,7 @@ export function Header() {
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-fg"
                   >
                     <LogOut className="h-4 w-4" strokeWidth={2} />
-                    {t.nav.logout}
+                    <RichText html={rt.nav.logout} />
                   </button>
                 </div>
               ) : null}

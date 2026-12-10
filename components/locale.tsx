@@ -12,7 +12,7 @@ import {
 import { en } from "@/content/en";
 import { ka } from "@/content/ka";
 import type { Dictionary, Locale } from "@/content/types";
-import { loadMergedDictionary } from "@/lib/texts";
+import { loadMergedDictionary, type MergedDictionaries } from "@/lib/texts";
 
 const STORAGE_KEY = "motion-locale";
 
@@ -20,6 +20,8 @@ type LocaleContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
   t: Dictionary;
+  /** Same keys as `t`; render with `<RichText html={rt...} />` to keep admin formatting. */
+  rt: Dictionary;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -60,6 +62,11 @@ function staticDictionary(locale: Locale): Dictionary {
   return locale === "ka" ? ka : en;
 }
 
+function staticDictionaries(locale: Locale): MergedDictionaries {
+  const base = staticDictionary(locale);
+  return { t: base, rt: base };
+}
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(
     subscribe,
@@ -67,12 +74,14 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     getServerLocaleSnapshot,
   );
 
-  const [t, setT] = useState<Dictionary>(() => staticDictionary(locale));
+  const [dicts, setDicts] = useState<MergedDictionaries>(() =>
+    staticDictionaries(locale),
+  );
   const [activeLocale, setActiveLocale] = useState(locale);
 
   if (activeLocale !== locale) {
     setActiveLocale(locale);
-    setT(staticDictionary(locale));
+    setDicts(staticDictionaries(locale));
   }
 
   const setLocale = useCallback((next: Locale) => {
@@ -88,7 +97,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     const base = staticDictionary(locale);
     loadMergedDictionary(base, locale).then((merged) => {
       if (cancelled) return;
-      setT(merged);
+      setDicts(merged);
     });
     return () => {
       cancelled = true;
@@ -99,9 +108,10 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     () => ({
       locale,
       setLocale,
-      t,
+      t: dicts.t,
+      rt: dicts.rt,
     }),
-    [locale, setLocale, t],
+    [locale, setLocale, dicts],
   );
 
   return (

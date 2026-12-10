@@ -6,6 +6,7 @@ import { useAuth } from "./auth";
 import { BrandLogo } from "./brand-logo";
 import { useLocale } from "./locale";
 import { useSettings } from "./use-settings";
+import { RichText } from "./rich-text";
 
 const allLinks = [
   { href: "/services", key: "services", auth: false },
@@ -32,7 +33,7 @@ const socialIcons: Record<string, ReactNode> = {
 };
 
 export function Footer() {
-  const { t } = useLocale();
+  const { rt } = useLocale();
   const { settings } = useSettings();
   const { user } = useAuth();
   const links = allLinks.filter((link) => !link.auth || user);
@@ -43,7 +44,7 @@ export function Footer() {
         <div>
           <BrandLogo className="h-16 w-auto text-brand sm:h-20" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg-muted">
-            {t.footer.prototype}
+            <RichText html={rt.footer.prototype} />
           </p>
           {settings.socials.length > 0 ? (
             <div className="mt-7 flex items-center gap-2.5">
@@ -75,13 +76,15 @@ export function Footer() {
               href={link.href}
               className="transition-colors hover:text-accent"
             >
-              {t.nav[link.key]}
+              <RichText html={rt.nav[link.key]} />
             </Link>
           ))}
         </nav>
       </div>
       <div className="shell flex flex-col gap-2 border-t border-line py-5 text-xs tracking-[0.14em] text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>{t.footer.rights}</p>
+        <p>
+          <RichText html={rt.footer.rights} />
+        </p>
         <p className="font-display text-accent">VISION IN ACTION</p>
       </div>
     </footer>

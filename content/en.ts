@@ -27,13 +27,13 @@ export const en: Dictionary = {
     contact: "Contact us",
   },
   hero: {
-    title: "Marketing that puts a brand in motion.",
-    lead: "Strategy, design, content, and advertising in one system. We grow brands, build relationships, and help sales.",
+    title: "Marketing That Turns Your Business Vision into Action.",
+    lead: "Strategy, design, content, and advertising in one system.",
     tagline: "VISION IN ACTION",
   },
   who: {
     label: "Who we are",
-    body: "Motion is a digital marketing agency that helps businesses grow their brands, build strong customer relationships, and increase sales. We combine strategy, design, content, and advertising into one complete marketing system.",
+    body: "Motion is a digital marketing agency that brings strategy, design, content and advertising together into one integrated system.\nYour business is our shared commitment, and your success is our shared achievement.",
   },
   mission: {
     label: "Mission",
@@ -45,8 +45,8 @@ export const en: Dictionary = {
   },
   services: {
     label: "Services",
-    title: "Twelve disciplines. One system.",
-    lead: "The services named in the brandbook. Each one can stand alone, and each one feeds the others.",
+    title: "Everything Your Business Needs to Grow.",
+    lead: "Full-service marketing services that turn your business vision into real results.",
     items: [
       {
         id: "branding",
@@ -218,8 +218,8 @@ export const en: Dictionary = {
   },
   works: {
     label: "Work",
-    title: "How the work looks.",
-    lead: "The brandbook has no real case studies. These cards are samples so the prototype can show the format.",
+    title: "Our Expertise in Action.",
+    lead: "Explore the projects we've brought to life at Motion.",
     all: "All",
     play: "Watch video",
     open: "Open",
@@ -267,13 +267,13 @@ export const en: Dictionary = {
   },
   reel: {
     label: "Motion",
-    title: "The mark, in motion.",
+    title: "From Idea to Action.",
     body: "The brand animation keeps the logo rules: colour, proportion, and direction stay intact.",
   },
   partners: {
     label: "Partners",
-    title: "Where Motion sits beside others.",
-    lead: "Partner logos are not in the brandbook. These are sample slots on the backgrounds the logo usage page allows.",
+    title: "Brands That Trust Us.",
+    lead: "Meet the companies that trust Motion to support their business growth.",
     slot: "Sample slot",
     back: "All partners",
     aboutLabel: "About",
@@ -399,9 +399,9 @@ export const en: Dictionary = {
   },
   contact: {
     label: "Contact",
-    title: "Write to us briefly.",
-    lead: "The first note only needs who you are and what you need. From there we say whether we can help.",
-    note: "All fields are required — your message goes to the Motion team.",
+    title: "Let's Talk About Your Business.",
+    lead: "Tell us about your business needs, and together we'll find the best way to drive your business forward.",
+    note: "Fill out the contact form and our team will be in touch.",
     name: "Name",
     company: "Company",
     phone: "Phone",
@@ -410,7 +410,8 @@ export const en: Dictionary = {
     submit: "Send",
     sending: "Sending…",
     successTitle: "Message sent.",
-    successBody: "Thank you. We received your message and will get back to you soon.",
+    successBody:
+      "Thank you. We received your message and will get back to you soon.",
     again: "Send another message",
     required: "Fill in this field",
     emailInvalid: "That email format is not valid",
@@ -472,8 +473,8 @@ export const en: Dictionary = {
     paymentActiveUntil: "Active until",
   },
   ctaBand: {
-    title: "If the direction is clear, let's start the conversation.",
-    body: "A short brief is enough for us to say where we can help.",
+    title: "It's Time to Turn Your Vision into Action.",
+    body: "Take the next step towards growing your business with Motion.",
   },
   footer: {
     rights: "© 2026 Motion",

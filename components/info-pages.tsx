@@ -10,9 +10,10 @@ import { usePartners } from "./use-partners";
 import { useServices } from "./use-services";
 import { useSettings } from "./use-settings";
 import { partnerFaces } from "./work-styles";
+import { RichText } from "./rich-text";
 
 export function ServicesPage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { items } = useServices();
   usePageTitle(`${t.nav.services} · Motion`);
 
@@ -20,15 +21,17 @@ export function ServicesPage() {
     <div className="relative bg-page text-page-fg">
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-20 top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl"
+        className="bg-brand/30 pointer-events-none absolute -left-20 top-24 h-80 w-80 rounded-full blur-3xl"
       />
       <header className="shell relative py-14 md:py-20">
-        <SectionLabel>{t.services.label}</SectionLabel>
+        <SectionLabel>
+          <RichText html={rt.services.label} />
+        </SectionLabel>
         <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[0.95]">
-          {t.services.title}
+          <RichText html={rt.services.title} />
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
-          {t.services.lead}
+          <RichText html={rt.services.lead} />
         </p>
       </header>
       <div className="shell relative pb-20 md:pb-28">
@@ -39,19 +42,21 @@ export function ServicesPage() {
 }
 
 export function PartnersPage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { items: partners } = usePartners();
   usePageTitle(`${t.nav.partners} · Motion`);
 
   return (
     <div className="bg-page text-page-fg">
       <header className="shell py-14 md:py-20">
-        <SectionLabel>{t.partners.label}</SectionLabel>
+        <SectionLabel>
+          <RichText html={rt.partners.label} />
+        </SectionLabel>
         <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[0.95]">
-          {t.partners.title}
+          <RichText html={rt.partners.title} />
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
-          {t.partners.lead}
+          <RichText html={rt.partners.lead} />
         </p>
       </header>
       <div className="shell grid grid-cols-2 gap-3 pb-20 sm:grid-cols-3 md:pb-28 lg:grid-cols-4">
@@ -94,7 +99,7 @@ export function PartnersPage() {
 }
 
 export function TermsPage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { settings } = useSettings();
   usePageTitle(`${t.nav.terms} · Motion`);
 
@@ -109,12 +114,14 @@ export function TermsPage() {
     <article className="bg-page text-page-fg">
       <div className="shell max-w-3xl py-14 md:py-20">
         <header>
-          <SectionLabel tone="brand">{t.terms.label}</SectionLabel>
+          <SectionLabel tone="brand">
+            <RichText html={rt.terms.label} />
+          </SectionLabel>
           <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.6rem)] font-bold leading-[0.95]">
             {title}
           </h1>
           <p className="mt-6 inline-flex rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-accent-fg">
-            {t.terms.draft}
+            <RichText html={rt.terms.draft} />
           </p>
           <p className="mt-6 text-lg leading-relaxed text-fg-muted">{lead}</p>
         </header>

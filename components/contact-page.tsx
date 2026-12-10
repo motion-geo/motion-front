@@ -1,10 +1,11 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, type ReactNode } from "react";
 import { apiSubmitContactMessage } from "@/lib/api";
 import { useLocale, usePageTitle } from "./locale";
 import { SectionLabel } from "./section-label";
 import { useSettings } from "./use-settings";
+import { RichText } from "./rich-text";
 
 type Errors = {
   name?: string;
@@ -15,7 +16,7 @@ type Errors = {
 };
 
 export function ContactPage() {
-  const { locale, t } = useLocale();
+  const { locale, t, rt } = useLocale();
   const { settings } = useSettings();
   usePageTitle(`${t.nav.contact} · Motion`);
   const [sent, setSent] = useState(false);
@@ -66,19 +67,21 @@ export function ContactPage() {
     <div className="bg-page text-page-fg">
       <div className="shell grid gap-8 py-10 sm:gap-12 sm:py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <header>
-          <SectionLabel>{t.contact.label}</SectionLabel>
+          <SectionLabel>
+            <RichText html={rt.contact.label} />
+          </SectionLabel>
           <h1 className="mt-4 text-[clamp(2.1rem,9vw,4.8rem)] font-bold leading-[0.95]">
-            {t.contact.title}
+            <RichText html={rt.contact.title} />
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-fg-muted sm:mt-6 sm:text-lg">
-            {t.contact.lead}
+            <RichText html={rt.contact.lead} />
           </p>
           {hasContactInfo ? (
             <dl className="mt-6 max-w-md space-y-3 text-sm sm:mt-8">
               {settings.phone ? (
                 <div>
                   <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">
-                    {t.contact.phone}
+                    <RichText html={rt.contact.phone} />
                   </dt>
                   <dd className="mt-1">
                     <a
@@ -93,7 +96,7 @@ export function ContactPage() {
               {settings.email ? (
                 <div>
                   <dt className="text-[11px] font-bold uppercase tracking-[0.14em] text-fg-muted">
-                    {t.contact.email}
+                    <RichText html={rt.contact.email} />
                   </dt>
                   <dd className="mt-1">
                     <a
@@ -118,7 +121,7 @@ export function ContactPage() {
             </dl>
           ) : (
             <p className="mt-5 max-w-md border-l-2 border-accent pl-4 text-sm leading-relaxed text-fg-muted sm:mt-6">
-              {t.contact.note}
+              <RichText html={rt.contact.note} />
             </p>
           )}
         </header>
@@ -126,17 +129,17 @@ export function ContactPage() {
         {sent ? (
           <div className="rounded-[1.5rem] bg-accent p-6 text-accent-fg sm:rounded-[1.8rem] sm:p-10">
             <h2 className="text-2xl font-bold leading-tight sm:text-4xl">
-              {t.contact.successTitle}
+              <RichText html={rt.contact.successTitle} />
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed">
-              {t.contact.successBody}
+              <RichText html={rt.contact.successBody} />
             </p>
             <button
               type="button"
               className="mt-8 rounded-full bg-page px-5 py-3 text-sm font-medium text-page-fg"
               onClick={() => setSent(false)}
             >
-              {t.contact.again}
+              <RichText html={rt.contact.again} />
             </button>
           </div>
         ) : (
@@ -147,28 +150,28 @@ export function ContactPage() {
           >
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <Field
-                label={t.contact.name}
+                label={<RichText html={rt.contact.name} />}
                 name="name"
                 error={errors.name}
                 autoComplete="name"
                 required
               />
               <Field
-                label={t.contact.company}
+                label={<RichText html={rt.contact.company} />}
                 name="company"
                 error={errors.company}
                 autoComplete="organization"
                 required
               />
               <Field
-                label={t.contact.phone}
+                label={<RichText html={rt.contact.phone} />}
                 name="phone"
                 error={errors.phone}
                 autoComplete="tel"
                 required
               />
               <Field
-                label={t.contact.email}
+                label={<RichText html={rt.contact.email} />}
                 name="email"
                 type="email"
                 error={errors.email}
@@ -178,7 +181,7 @@ export function ContactPage() {
             </div>
             <label className="mt-5 block">
               <span className="text-xs font-bold uppercase tracking-[0.14em] text-fg-muted">
-                {t.contact.message}
+                <RichText html={rt.contact.message} />
               </span>
               <textarea
                 name="message"
@@ -223,7 +226,7 @@ function Field({
   autoComplete,
   required,
 }: {
-  label: string;
+  label: ReactNode;
   name: string;
   type?: string;
   error?: string;

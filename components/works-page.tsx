@@ -9,9 +9,10 @@ import { useServices } from "./use-services";
 import { useWorks } from "./use-works";
 import { VideoLightbox, type LightboxWork } from "./video-lightbox";
 import { WorkCard } from "./work-card";
+import { RichText } from "./rich-text";
 
 export function WorksPage() {
-  const { t } = useLocale();
+  const { t, rt } = useLocale();
   const { items: services } = useServices();
   const { items: works } = useWorks();
   usePageTitle(`${t.nav.works} · Motion`);
@@ -39,12 +40,14 @@ export function WorksPage() {
     <div className="bg-page text-page-fg">
       <div className="shell py-14 md:py-20">
         <header>
-          <SectionLabel tone="brand">{t.works.label}</SectionLabel>
+          <SectionLabel tone="brand">
+            <RichText html={rt.works.label} />
+          </SectionLabel>
           <h1 className="mt-4 max-w-4xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[0.95]">
-            {t.works.title}
+            <RichText html={rt.works.title} />
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-muted">
-            {t.works.lead}
+            <RichText html={rt.works.lead} />
           </p>
         </header>
 
@@ -53,7 +56,7 @@ export function WorksPage() {
             active={filter === "all"}
             onClick={() => setFilter("all")}
           >
-            {t.works.all}
+            <RichText html={rt.works.all} />
           </FilterButton>
           {filters.map((item) => (
             <FilterButton
