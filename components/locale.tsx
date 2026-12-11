@@ -12,7 +12,11 @@ import {
 import { en } from "@/content/en";
 import { ka } from "@/content/ka";
 import type { Dictionary, Locale } from "@/content/types";
-import { loadMergedDictionary, type MergedDictionaries } from "@/lib/texts";
+import {
+  loadMergedDictionary,
+  staticDictionaries,
+  type MergedDictionaries,
+} from "@/lib/texts";
 
 const STORAGE_KEY = "motion-locale";
 
@@ -62,9 +66,8 @@ function staticDictionary(locale: Locale): Dictionary {
   return locale === "ka" ? ka : en;
 }
 
-function staticDictionaries(locale: Locale): MergedDictionaries {
-  const base = staticDictionary(locale);
-  return { t: base, rt: base };
+function localeDictionaries(locale: Locale): MergedDictionaries {
+  return staticDictionaries(staticDictionary(locale));
 }
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
@@ -75,13 +78,13 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   );
 
   const [dicts, setDicts] = useState<MergedDictionaries>(() =>
-    staticDictionaries(locale),
+    localeDictionaries(locale),
   );
   const [activeLocale, setActiveLocale] = useState(locale);
 
   if (activeLocale !== locale) {
     setActiveLocale(locale);
-    setDicts(staticDictionaries(locale));
+    setDicts(localeDictionaries(locale));
   }
 
   const setLocale = useCallback((next: Locale) => {
