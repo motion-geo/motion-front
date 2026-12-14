@@ -60,7 +60,19 @@ export function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-header backdrop-blur-md">
-        <div className="shell flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-3">
+        <div className="holiday-garland" aria-hidden />
+        <span className="holiday-spark left-[12%] top-3" aria-hidden />
+        <span
+          className="holiday-spark right-[18%] top-5"
+          style={{ animationDelay: "0.8s" }}
+          aria-hidden
+        />
+        <span
+          className="holiday-spark left-[42%] top-2"
+          style={{ animationDelay: "1.5s" }}
+          aria-hidden
+        />
+        <div className="shell relative flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-3">
           <Link href="/" aria-label="Motion" className="min-w-0 shrink">
             <BrandLogo
               className="h-9 w-auto max-w-[7.5rem] text-brand sm:h-12 sm:max-w-none"

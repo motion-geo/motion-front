@@ -9,6 +9,7 @@ import { AuthProvider } from "@/components/auth";
 import { BrandHead } from "@/components/brand-head";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { HolidaySnow } from "@/components/holiday-snow";
 import { LocaleProvider } from "@/components/locale";
 import { ThemeProvider, themeInitScript } from "@/components/theme";
 import { ThemeInitScript } from "@/components/theme-init-script";
@@ -109,6 +110,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ThemeProvider>
             <AuthProvider>
               <BrandHead />
+              <HolidaySnow />
               <Header />
               <main className="flex-1 pt-16 sm:pt-[4.5rem]">{children}</main>
               <Footer />
