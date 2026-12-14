@@ -65,13 +65,15 @@ export function ServiceGrid({
                 <Link
                   href={`/services#${item.id}`}
                   className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-[1.25rem] border border-line bg-soft px-4 py-4 transition-[border-color,background-color] duration-300 hover:border-transparent sm:gap-6 sm:rounded-[1.5rem] sm:px-7 sm:py-6"
+                  style={{ ["--service-hover" as string]: color }}
                 >
                   <span
-                    className="pointer-events-none absolute inset-y-0 left-0 w-0 bg-accent transition-[width] duration-500 ease-out group-hover:w-full"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-0 transition-[width] duration-500 ease-out group-hover:w-full"
+                    style={{ backgroundColor: color }}
                     aria-hidden
                   />
                   <span
-                    className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-soft transition-[border-color,background-color,color] duration-300 group-hover:border-accent-fg/20 group-hover:bg-accent-fg/5 group-hover:!text-accent-fg sm:h-14 sm:w-14 sm:rounded-2xl"
+                    className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-soft transition-[border-color,background-color,color] duration-300 group-hover:border-white/20 group-hover:bg-white/10 group-hover:!text-white sm:h-14 sm:w-14 sm:rounded-2xl"
                     style={{ color }}
                   >
                     <ServiceIcon
@@ -82,15 +84,15 @@ export function ServiceGrid({
                     />
                   </span>
                   <span className="relative min-w-0 flex-1">
-                    <span className="block text-lg font-bold leading-tight text-page-fg transition-colors duration-300 group-hover:text-accent-fg sm:text-2xl lg:text-[1.7rem]">
+                    <span className="block text-lg font-bold leading-tight text-page-fg transition-colors duration-300 group-hover:text-white sm:text-2xl lg:text-[1.7rem]">
                       {item.name}
                     </span>
-                    <span className="mt-1 block max-w-xl text-sm leading-relaxed text-fg-muted transition-colors duration-300 group-hover:text-accent-fg sm:mt-1.5 sm:text-[0.95rem]">
+                    <span className="mt-1 block max-w-xl text-sm leading-relaxed text-fg-muted transition-colors duration-300 group-hover:text-white/90 sm:mt-1.5 sm:text-[0.95rem]">
                       {item.summary}
                     </span>
                   </span>
                   <span
-                    className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-lg text-page-fg transition-all duration-300 group-hover:border-accent-fg group-hover:bg-accent-fg group-hover:text-accent sm:inline-flex"
+                    className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-lg text-page-fg transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[color:var(--service-hover)] sm:inline-flex"
                     aria-hidden
                   >
                     →
@@ -107,7 +109,10 @@ export function ServiceGrid({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
       <aside className="relative hidden min-h-full lg:block">
-        <div className="sticky top-24 z-[5] rounded-[2rem] bg-card p-8 text-card-fg shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
+        <div
+          className="sticky top-24 z-[5] rounded-[2rem] p-8 text-white shadow-[0_20px_60px_rgba(0,0,0,0.25)] transition-colors duration-300"
+          style={{ backgroundColor: accent }}
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -117,10 +122,7 @@ export function ServiceGrid({
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="flex min-h-[22rem] flex-col"
             >
-              <span
-                className="flex h-20 w-20 items-center justify-center rounded-[1.4rem]"
-                style={{ background: `${accent}22`, color: accent }}
-              >
+              <span className="flex h-20 w-20 items-center justify-center rounded-[1.4rem] border border-white/20 bg-white/10 text-white">
                 <ServiceIcon
                   id={current.id}
                   icon={current.icon}
@@ -131,14 +133,11 @@ export function ServiceGrid({
               <h2 className="mt-6 max-w-md text-3xl font-bold leading-[1.05] xl:text-4xl">
                 {current.name}
               </h2>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-card-fg/70 xl:text-lg">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-white/85 xl:text-lg">
                 {current.summary}
               </p>
               <div className="mt-auto pt-8">
-                <div
-                  className="h-1.5 w-24 rounded-full"
-                  style={{ background: accent }}
-                />
+                <div className="h-1.5 w-24 rounded-full bg-white/80" />
               </div>
             </motion.div>
           </AnimatePresence>
@@ -149,7 +148,6 @@ export function ServiceGrid({
         {items.map((item, index) => {
           const color = serviceColor(item, index);
           const isActive = active === index;
-          const lightColor = accentOnLight(color);
 
           return (
             <li key={item.id} id={item.id} className="scroll-mt-28">
@@ -160,9 +158,10 @@ export function ServiceGrid({
                 onFocus={() => setActive(index)}
                 className={`group relative w-full overflow-hidden rounded-[1.35rem] border px-5 py-4 text-left transition-[background-color,border-color,color] duration-300 sm:px-6 sm:py-5 ${
                   isActive
-                    ? "border-transparent bg-card text-card-fg"
-                    : "border-line bg-soft text-page-fg hover:border-accent/30"
+                    ? "border-transparent text-white"
+                    : "border-line bg-soft text-page-fg"
                 }`}
+                style={isActive ? { backgroundColor: color } : undefined}
                 initial={reduce ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
@@ -172,16 +171,14 @@ export function ServiceGrid({
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <span
-                  className="absolute inset-y-0 left-0 w-1.5"
-                  style={{
-                    backgroundColor: isActive ? lightColor : color,
-                  }}
-                />
                 <span className="flex items-start gap-4 sm:gap-5">
                   <span
-                    className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-soft sm:h-12 sm:w-12"
-                    style={{ color: isActive ? lightColor : color }}
+                    className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border sm:h-12 sm:w-12 ${
+                      isActive
+                        ? "border-white/20 bg-white/10 text-white"
+                        : "border-line bg-soft"
+                    }`}
+                    style={isActive ? undefined : { color }}
                   >
                     <ServiceIcon
                       id={item.id}
@@ -202,7 +199,7 @@ export function ServiceGrid({
                           animate={{ height: "auto", opacity: 1 }}
                           exit={reduce ? undefined : { height: 0, opacity: 0 }}
                           transition={{ duration: 0.28 }}
-                          className="mt-2 block overflow-hidden text-sm leading-relaxed text-card-fg/65 lg:hidden"
+                          className="mt-2 block overflow-hidden text-sm leading-relaxed text-white/85 lg:hidden"
                         >
                           {item.summary}
                         </motion.span>
@@ -211,7 +208,7 @@ export function ServiceGrid({
                   </span>
                   <span
                     aria-hidden
-                    className={`mt-1 hidden sm:inline ${isActive ? "text-card-fg" : "text-accent/50"}`}
+                    className={`mt-1 hidden sm:inline ${isActive ? "text-white" : "text-fg-muted"}`}
                   >
                     →
                   </span>

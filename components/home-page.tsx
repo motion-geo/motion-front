@@ -160,7 +160,7 @@ export function HomePage() {
             </div>
             <Link
               href="/services"
-              className="border-accent/50 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg sm:text-sm"
+              className="inline-flex w-fit items-center gap-2 self-start rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-transform hover:scale-[1.02]"
             >
               <RichText html={rt.cta.services} />
               <span aria-hidden>→</span>
@@ -183,7 +183,7 @@ export function HomePage() {
             </div>
             <Link
               href="/works"
-              className="border-brand/50 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-accent-fg sm:text-sm"
+              className="inline-flex w-fit items-center gap-2 self-start rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-accent-fg transition-transform hover:scale-[1.02]"
             >
               <RichText html={rt.cta.works} />
               <span aria-hidden>→</span>
