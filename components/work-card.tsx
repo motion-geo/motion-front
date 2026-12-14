@@ -76,7 +76,7 @@ export function WorkCard({
 
       {hasYoutube ? (
         <span className="absolute inset-0 z-10 flex items-center justify-center">
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#c8f902] text-black shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-110">
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-fg shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-110">
             <Play className="h-5 w-5 fill-current" strokeWidth={0} />
           </span>
         </span>

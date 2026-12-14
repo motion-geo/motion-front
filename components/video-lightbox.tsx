@@ -79,7 +79,7 @@ export function VideoLightbox({
             <div className="flex items-start justify-between gap-4 border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
               <div className="min-w-0">
                 {work.serviceName ? (
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c8f902]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
                     {work.serviceName}
                   </p>
                 ) : null}
@@ -90,7 +90,7 @@ export function VideoLightbox({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-[#c8f902] hover:bg-[#c8f902] hover:text-black"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-accent hover:bg-accent hover:text-accent-fg"
                 aria-label={closeLabel}
               >
                 <X className="h-4 w-4" strokeWidth={2.4} />

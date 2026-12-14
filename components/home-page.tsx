@@ -68,7 +68,13 @@ export function HomePage() {
                   className="aspect-video w-full object-contain"
                 />
               </div>
-              <Mark className="pointer-events-none absolute -left-3 -top-5 hidden h-14 w-16 text-accent md:block" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/mark.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-3 -top-5 hidden h-14 w-16 object-contain md:block"
+              />
             </div>
           </Reveal>
         </div>

@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Locale fonts (html[lang] is set by LocaleProvider):
+ * ka → Noto Sans Georgian Medium
+ * en → Vincendo Regular
+ */
+:root,
+html[lang="ka"] {
+  --font-body: var(--font-noto), sans-serif;
+  --font-body-weight: 500;
+}
+
+html[lang="en"] {
+  --font-body: var(--font-vincendo), sans-serif;
+  --font-body-weight: 400;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--font-body-weight);
+}
+
 :root,
 [data-theme="noir"] {
   --page: #000000;
@@ -10,17 +31,17 @@
   --panel-fg: #141414;
   --muted: #141414;
   --muted-fg: #ffffff;
-  --band: #c8f902;
-  --band-fg: #000000;
-  --accent: #c8f902;
-  --accent-fg: #000000;
-  --brand: #c8f902;
+  --band: #015f3a;
+  --band-fg: #ffffff;
+  --accent: #015f3a;
+  --accent-fg: #ffffff;
+  --brand: #015f3a;
   --line: rgba(255, 255, 255, 0.12);
   --header: rgba(0, 0, 0, 0.88);
-  --soft: rgba(255, 255, 255, 0.06);
+  --soft: rgba(1, 95, 58, 0.12);
   --fg-muted: rgba(255, 255, 255, 0.7);
-  --selection: #c8f902;
-  --selection-fg: #000000;
+  --selection: #015f3a;
+  --selection-fg: #ffffff;
   --card: #1a1a1a;
   --card-fg: #ffffff;
   --service-1: #ff8500;
@@ -49,7 +70,8 @@
   --fg-muted: rgba(20, 20, 20, 0.68);
   --selection: #c8f902;
   --selection-fg: #000000;
-  --card: #ffffff;
+  /* Must differ from --page (#fff) so cards like mission/vision stay visible. */
+  --card: #f2f2f2;
   --card-fg: #141414;
   --service-1: #ff8500;
   --service-2: #015f3a;
@@ -78,13 +100,11 @@
   text-underline-offset: 0.15em;
 }
 
-/* Lime on white is unreadable — use deep green inside light panel bands. */
+/* Light panels in night mode need dark lines/muted text. */
 [data-theme="noir"] .bg-panel {
-  --brand: #015f3a;
-  --accent: #015f3a;
-  --accent-fg: #ffffff;
   --line: rgba(20, 20, 20, 0.12);
   --fg-muted: rgba(20, 20, 20, 0.68);
+  --soft: rgba(1, 95, 58, 0.06);
 }
 
 @layer base {

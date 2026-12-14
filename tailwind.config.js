@@ -39,8 +39,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-noto)", "sans-serif"],
-        display: ["var(--font-alatsi)", "var(--font-noto)", "sans-serif"],
+        sans: ["var(--font-body)", "sans-serif"],
+        display: ["var(--font-alatsi)", "var(--font-body)", "sans-serif"],
+        nav: ["var(--font-dachi)", "var(--font-body)", "sans-serif"],
       },
     },
   },

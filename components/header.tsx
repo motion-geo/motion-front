@@ -69,7 +69,7 @@ export function Header() {
           </Link>
 
           <nav
-            className="hidden items-center gap-4 text-sm xl:flex 2xl:gap-6 2xl:text-base"
+            className="hidden items-center gap-4 font-nav text-sm xl:flex 2xl:gap-6 2xl:text-base"
             aria-label={t.menu.label}
           >
             {links.map((link) => {
@@ -221,7 +221,7 @@ export function Header() {
                     className="block border-b border-line py-4"
                     onClick={() => setOpen(false)}
                   >
-                    <span className="text-[2rem] font-bold leading-none sm:text-5xl">
+                    <span className="font-nav text-[2rem] font-normal leading-none sm:text-5xl">
                       <RichText html={rt.nav[link.key]} />
                     </span>
                   </Link>
