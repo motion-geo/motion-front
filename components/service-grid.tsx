@@ -172,9 +172,9 @@ export function ServiceGrid({
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <span className="flex items-start gap-4 sm:gap-5">
+                <span className="flex items-center gap-4 sm:gap-5">
                   <span
-                    className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border sm:h-12 sm:w-12 ${
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border sm:h-12 sm:w-12 ${
                       isActive
                         ? "border-white/20 bg-white/10 text-white"
                         : "border-line bg-soft"
@@ -189,7 +189,7 @@ export function ServiceGrid({
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xl font-bold leading-tight sm:text-2xl">
+                    <span className="block text-xl font-bold leading-none sm:text-2xl">
                       {item.name}
                     </span>
                     <AnimatePresence initial={false}>
@@ -209,7 +209,7 @@ export function ServiceGrid({
                   </span>
                   <span
                     aria-hidden
-                    className={`mt-1 hidden sm:inline ${isActive ? "text-white" : "text-fg-muted"}`}
+                    className={`hidden shrink-0 sm:inline-flex ${isActive ? "text-white" : "text-fg-muted"}`}
                   >
                     <ChevronRight className="h-5 w-5" strokeWidth={2.25} />
                   </span>

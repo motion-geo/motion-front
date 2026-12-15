@@ -7,16 +7,22 @@ export const ka: Dictionary = {
       "Motion ციფრული მარკეტინგის სააგენტოა. სტრატეგია, დიზაინი, კონტენტი და რეკლამა ერთ სისტემაში.",
   },
   nav: {
-    home: "მთავარი",
-    services: "სერვისები",
-    works: "ნამუშევრები",
-    partners: "პარტნიორები",
-    plans: "გეგმები",
+    home: '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">მთავარი</span>',
+    services:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">სერვისები</span>',
+    works:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">ნამუშევრები</span>',
+    partners:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">პარტნიორები</span>',
+    plans:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">გეგმები</span>',
     terms: "პირობები",
-    contact: "კონტაქტი",
+    contact:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">კონტაქტი</span>',
     login: "შესვლა",
     register: "რეგისტრაცია",
-    profile: "პროფილი",
+    profile:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.75em">პროფილი</span>',
     logout: "გასვლა",
   },
   sample: "ნიმუში",
@@ -45,7 +51,8 @@ export const ka: Dictionary = {
     body: "გავხდეთ თანამედროვე, ინოვაციური და სანდო სააგენტო, რომელიც საქართველოსა და საერთაშორისო ბაზრებზე შედეგზე ორიენტირებულ ბიზნეს-პარტნიორად აღიქმება.",
   },
   services: {
-    label: "სერვისები",
+    label:
+      '<span style="font-family:var(--font-dachi), sans-serif">სერვისები</span>',
     title:
       '<span style="font-size:0.5em;line-height:1.2">ყველაფერი შენი ბიზნესის ზრდისთვის.</span>',
     lead: "სრული მარკეტინგული მომსახურება, რომელიც შენი ბიზნესის ხედვას რეალურ შედეგებად აქცევს.",
@@ -53,65 +60,66 @@ export const ka: Dictionary = {
       {
         id: "branding",
         name: "ბრენდინგი",
-        summary:
-          "იდენტობა, ხმა და ვიზუალური სისტემა, რომლითაც ბრენდი ცნობადი ხდება.",
+        summary: "გამორჩეული ბრენდის იდენტობისა და ვიზუალური სისტემის შექმნა.",
       },
       {
         id: "strategy",
         name: "ციფრული მარკეტინგის სტრატეგია",
-        summary:
-          "ვის, რას და სად ვეუბნებით. გეგმა, რომელსაც კრეატივი და რეკლამა მიჰყვება.",
+        summary: "ბიზნესის მიზნებზე მორგებული ციფრული განვითარების სტრატეგია.",
       },
       {
         id: "social",
         name: "სოციალური მედიის მართვა",
-        summary: "კონტენტი და ყოველდღიური არსებობა არხებში, ერთ ხმაში.",
+        summary: "სოციალური მედიის არხების სტრატეგიული მართვა და განვითარება.",
       },
       {
         id: "meta",
-        name: "Meta რეკლამა",
-        summary:
-          "კამპანიები Facebook-სა და Instagram-ზე, აუდიტორიით და კრეატივით.",
+        name: "Meta Ads",
+        summary: "მიზნობრივი სარეკლამო კამპანიები Facebook-სა და Instagram-ზე.",
       },
       {
         id: "google",
         name: "Google Ads",
-        summary: "ძიება და ქსელი იმ მომენტში, როცა ადამიანი უკვე ეძებს.",
+        summary:
+          "მიზნობრივი რეკლამა საძიებო სისტემებსა და Google-ის პარტნიორ პლატფორმებზე.",
       },
       {
         id: "linkedin",
         name: "LinkedIn Ads",
-        summary: "პროფესიული აუდიტორია და B2B შეთავაზება.",
+        summary: "მიზნობრივი რეკლამა პროფესიული და ბიზნეს აუდიტორიისთვის.",
       },
       {
         id: "graphic",
         name: "გრაფიკული დიზაინი",
-        summary: "პოსტი, ბანერი, პრეზენტაცია. იგივე ვიზუალური წესით.",
+        summary: "ვიზუალური კომუნიკაცია, რომელიც შენი ბრენდის სათქმელს გადმოსცემს.",
       },
       {
         id: "video",
-        name: "ვიდეო წარმოება",
-        summary: "სცენარი, გადაღება და მონტაჟი ერთ პროცესში.",
+        name: "ვიდეო ფროდაქშენი",
+        summary:
+          "ვიდეოკონტენტის სრული წარმოება - იდეიდან საბოლოო პროდუქტამდე.",
       },
       {
         id: "motion",
         name: "Motion დიზაინი",
-        summary: "მოძრავი გრაფიკა, რომელიც იდეას მოკლე დროში ხსნის.",
+        summary: "მოძრავი გრაფიკა, რომელიც ბრენდის კომუნიკაციას აცოცხლებს.",
       },
       {
         id: "performance",
         name: "Performance მარკეტინგი",
-        summary: "ბიუჯეტი, ტესტი და ოპტიმიზაცია შედეგისკენ.",
+        summary:
+          "მონაცემებზე დაფუძნებული მარკეტინგი გაზომვადი ბიზნესშედეგებისთვის.",
       },
       {
         id: "analytics",
         name: "ანალიტიკა და რეპორტინგი",
-        summary: "რა იმუშავა და რა უნდა შეიცვალოს. ციფრები ერთ რეპორტში.",
+        summary:
+          "მონაცემების ანალიზი, შედეგების შეფასება და განვითარების შესაძლებლობების გამოვლენა.",
       },
       {
         id: "xads",
         name: "X Ads",
-        summary: "კამპანიები X-ზე, როცა საუბარი ამ პლატფორმაზე მიდის.",
+        summary: "მიზნობრივი სარეკლამო კამპანიები X-ზე.",
       },
     ],
   },

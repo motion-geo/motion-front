@@ -7,16 +7,22 @@ export const en: Dictionary = {
       "Motion is a digital marketing agency. Strategy, design, content, and advertising in one system.",
   },
   nav: {
-    home: "Home",
-    services: "Services",
-    works: "Work",
-    partners: "Partners",
-    plans: "Plans",
+    home: '<span style="font-family:var(--font-dachi), sans-serif">Home</span>',
+    services:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">Services</span>',
+    works:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">Work</span>',
+    partners:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">Partners</span>',
+    plans:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">Plans</span>',
     terms: "Terms",
-    contact: "Contact",
+    contact:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.8571em">Contact</span>',
     login: "Log in",
     register: "Sign up",
-    profile: "Profile",
+    profile:
+      '<span style="font-family:var(--font-dachi), sans-serif;font-size:0.75em">Profile</span>',
     logout: "Log out",
   },
   sample: "Sample",
@@ -44,74 +50,72 @@ export const en: Dictionary = {
     body: "To become a modern, innovative, and trusted agency that is recognised as a results-driven business partner in Georgia and international markets.",
   },
   services: {
-    label: "Services",
+    label:
+      '<span style="font-family:var(--font-dachi), sans-serif">Services</span>',
     title: "Everything Your Business Needs to Grow.",
     lead: "Full-service marketing services that turn your business vision into real results.",
     items: [
       {
         id: "branding",
         name: "Branding",
-        summary:
-          "Identity, voice, and a visual system that make the brand recognisable.",
+        summary: "Creating a distinctive brand identity and visual system.",
       },
       {
         id: "strategy",
         name: "Digital Marketing Strategy",
-        summary:
-          "Who we speak to, what we say, and where. The plan creative and media follow.",
+        summary: "A digital growth strategy aligned with your business goals.",
       },
       {
         id: "social",
         name: "Social Media Management",
-        summary: "Content and a daily presence, in one voice.",
+        summary: "Strategic management and growth of your social media channels.",
       },
       {
         id: "meta",
         name: "Meta Advertising",
-        summary:
-          "Campaigns on Facebook and Instagram, with audience and creative together.",
+        summary: "Targeted advertising campaigns across Facebook and Instagram.",
       },
       {
         id: "google",
         name: "Google Ads",
         summary:
-          "Search and the network, at the moment someone is already looking.",
+          "Targeted advertising across Google Search and its partner platforms.",
       },
       {
         id: "linkedin",
         name: "LinkedIn Ads",
-        summary: "A professional audience and a B2B offer.",
+        summary: "Targeted advertising for professional and business audiences.",
       },
       {
         id: "graphic",
         name: "Graphic Design",
-        summary: "Posts, banners, presentations. The same visual rules.",
+        summary: "Visual communication that brings your brand's message to life.",
       },
       {
         id: "video",
         name: "Video Production",
-        summary: "Script, shoot, and edit as one process.",
+        summary: "End-to-end video production - from concept to final delivery.",
       },
       {
         id: "motion",
         name: "Motion Design",
-        summary:
-          "Moving graphics that explain an idea in a short span of time.",
+        summary: "Motion graphics that bring your brand communication to life.",
       },
       {
         id: "performance",
         name: "Performance Marketing",
-        summary: "Budget, testing, and optimisation toward a result.",
+        summary: "Data-driven marketing focused on measurable business results.",
       },
       {
         id: "analytics",
         name: "Analytics & Reporting",
-        summary: "What worked and what should change. Numbers in one report.",
+        summary:
+          "Data analysis, performance evaluation and identification of growth opportunities.",
       },
       {
         id: "xads",
         name: "X Ads",
-        summary: "Campaigns on X, when the conversation is happening there.",
+        summary: "Targeted advertising campaigns on X.",
       },
     ],
   },
