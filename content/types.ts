@@ -215,7 +215,16 @@ export type Dictionary = {
     paymentActiveUntil: string;
   };
   ctaBand: { title: string; body: string };
-  footer: { rights: string; prototype: string };
+  footer: {
+    rights: string;
+    prototype: string;
+    services: string;
+    works: string;
+    partners: string;
+    plans: string;
+    terms: string;
+    contact: string;
+  };
   menu: { open: string; close: string; label: string; language: string };
   theme: {
     label: string;

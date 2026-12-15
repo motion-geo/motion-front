@@ -17,7 +17,7 @@ export function Marquee() {
         {loop.map((name, index) => (
           <span
             key={`${name}-${index}`}
-            className="flex items-center gap-8 text-sm font-bold uppercase tracking-[0.16em] text-accent sm:gap-12 sm:text-base"
+            className="font-nav flex items-center gap-8 text-sm font-normal uppercase tracking-[0.16em] text-accent sm:gap-12 sm:text-base"
           >
             {name}
             <span aria-hidden="true" className="text-brand">

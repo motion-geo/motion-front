@@ -93,7 +93,11 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`whitespace-nowrap transition-colors hover:text-accent ${active ? "text-accent" : "text-page-fg"}`}
+                  className={`inline-flex items-center whitespace-nowrap leading-none translate-y-[0.08em] transition-[color,transform,opacity] duration-200 hover:text-accent ${
+                    active
+                      ? "scale-110 font-semibold text-accent"
+                      : "text-page-fg opacity-80 hover:opacity-100"
+                  }`}
                 >
                   <RichText html={rt.nav[link.key]} />
                 </Link>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ChevronRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Service } from "@/content/types";
 import { ServiceIcon } from "./service-icons";
@@ -92,10 +93,10 @@ export function ServiceGrid({
                     </span>
                   </span>
                   <span
-                    className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-lg text-page-fg transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[color:var(--service-hover)] sm:inline-flex"
+                    className="relative hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-page-fg transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[color:var(--service-hover)] sm:inline-flex"
                     aria-hidden
                   >
-                    →
+                    <ChevronRight className="h-5 w-5" strokeWidth={2.25} />
                   </span>
                 </Link>
               </motion.div>
@@ -210,7 +211,7 @@ export function ServiceGrid({
                     aria-hidden
                     className={`mt-1 hidden sm:inline ${isActive ? "text-white" : "text-fg-muted"}`}
                   >
-                    →
+                    <ChevronRight className="h-5 w-5" strokeWidth={2.25} />
                   </span>
                 </span>
               </motion.button>

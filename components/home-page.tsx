@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { BrandVideo } from "./brand-video";
 import { useLocale, usePageTitle } from "./locale";
 import { Mark } from "./logo";
@@ -163,7 +164,7 @@ export function HomePage() {
               className="inline-flex w-fit items-center gap-2 self-start rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-transform hover:scale-[1.02]"
             >
               <RichText html={rt.cta.services} />
-              <span aria-hidden>→</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={2.25} aria-hidden />
             </Link>
           </Reveal>
           <ServiceGrid items={services} />
@@ -186,7 +187,7 @@ export function HomePage() {
               className="inline-flex w-fit items-center gap-2 self-start rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-accent-fg transition-transform hover:scale-[1.02]"
             >
               <RichText html={rt.cta.works} />
-              <span aria-hidden>→</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={2.25} aria-hidden />
             </Link>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-3">
@@ -241,7 +242,7 @@ export function HomePage() {
               className="border-accent/50 inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent hover:text-accent-fg sm:text-sm"
             >
               <RichText html={rt.cta.partners} />
-              <span aria-hidden>→</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
             </Link>
           </Reveal>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

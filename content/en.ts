@@ -479,6 +479,12 @@ export const en: Dictionary = {
   footer: {
     rights: "© 2026 Motion",
     prototype: "A prototype for the client. Work and partners are samples.",
+    services: "Services",
+    works: "Work",
+    partners: "Partners",
+    plans: "Plans",
+    terms: "Terms",
+    contact: "Contact",
   },
   menu: {
     open: "Open menu",

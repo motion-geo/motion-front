@@ -486,6 +486,12 @@ export const ka: Dictionary = {
   footer: {
     rights: "© 2026 Motion",
     prototype: "პროტოტიპი დამკვეთისთვის. ნამუშევრები და პარტნიორები სანიმუშოა.",
+    services: "სერვისები",
+    works: "ნამუშევრები",
+    partners: "პარტნიორები",
+    plans: "გეგმები",
+    terms: "პირობები",
+    contact: "კონტაქტი",
   },
   menu: {
     open: "მენიუს გახსნა",
