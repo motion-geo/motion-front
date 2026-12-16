@@ -66,12 +66,12 @@ export function Footer() {
             </div>
           ) : null}
         </div>
-        <nav className="flex flex-wrap gap-x-7 gap-y-3 text-sm sm:max-w-xl sm:justify-end">
+        <nav className="grid w-full grid-cols-2 gap-x-8 gap-y-3 text-sm sm:w-auto sm:grid-cols-3 sm:gap-x-12">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="transition-colors hover:text-accent"
+              className="whitespace-nowrap transition-colors hover:text-accent"
             >
               <RichText html={rt.footer[link.key]} />
             </Link>
