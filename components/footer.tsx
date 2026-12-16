@@ -40,16 +40,11 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-page text-page-fg">
-      <div className="shell grid gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-16">
-        <div>
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <BrandLogo className="h-16 w-auto shrink-0 text-brand sm:h-20" />
-            <p className="max-w-sm text-sm leading-relaxed text-fg-muted">
-              <RichText html={rt.footer.prototype} />
-            </p>
-          </div>
+      <div className="shell flex flex-col gap-8 py-12 sm:flex-row sm:items-center sm:justify-between md:py-14">
+        <div className="shrink-0">
+          <BrandLogo className="h-16 w-auto text-brand sm:h-20" />
           {settings.socials.length > 0 ? (
-            <div className="mt-7 flex items-center gap-2.5">
+            <div className="mt-5 flex items-center gap-2.5">
               {settings.socials.map((social) => (
                 <a
                   key={social.key}
@@ -71,7 +66,7 @@ export function Footer() {
             </div>
           ) : null}
         </div>
-        <nav className="grid grid-cols-2 gap-3 self-end text-sm sm:grid-cols-3">
+        <nav className="flex flex-wrap gap-x-7 gap-y-3 text-sm sm:max-w-xl sm:justify-end">
           {links.map((link) => (
             <Link
               key={link.href}
